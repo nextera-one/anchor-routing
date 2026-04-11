@@ -1,0 +1,7 @@
+packages/*/dist
+node_modules/.vite
+dist/parser-*.d.ts
+dist/parser-*.d.mts
+/**/dist/*
+*.log
+/**/node_modules/*

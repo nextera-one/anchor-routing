@@ -1,0 +1,42 @@
+{
+  "name": "@nextera.one/anchor-routing-vue",
+  "version": "0.1.0",
+  "description": "Anchor Routing adapter for Vue Router and Quasar",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup"
+  },
+  "keywords": [
+    "anchor-routing",
+    "vue",
+    "vue-router",
+    "quasar"
+  ],
+  "homepage": "https://nextera.one",
+  "author": "NextEra.One",
+  "license": "Apache-2.0",
+  "type": "commonjs",
+  "dependencies": {
+    "@nextera.one/anchor-routing-core": "0.1.0"
+  },
+  "peerDependencies": {
+    "vue": ">=3.4.0",
+    "vue-router": ">=4.3.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

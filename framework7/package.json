@@ -1,0 +1,39 @@
+{
+  "name": "@nextera.one/anchor-routing-framework7",
+  "version": "0.1.0",
+  "description": "Anchor Routing adapter for Framework7",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup"
+  },
+  "keywords": [
+    "anchor-routing",
+    "framework7"
+  ],
+  "homepage": "https://nextera.one",
+  "author": "NextEra.One",
+  "license": "Apache-2.0",
+  "type": "commonjs",
+  "dependencies": {
+    "@nextera.one/anchor-routing-core": "0.1.0"
+  },
+  "peerDependencies": {
+    "framework7": ">=8.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

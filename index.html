@@ -1,0 +1,2149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anchor Routing SDK — Routing that means more</title>
+    <meta
+      name="description"
+      content="Anchor Routing SDK is a symbolic routing layer that turns URLs from plain locations into structured navigation instructions."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/quasar@2/dist/quasar.prod.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ar-bg: #0a0e17;
+        --ar-surface: #111827;
+        --ar-surface-2: #1a2236;
+        --ar-border: #1e293b;
+        --ar-primary: #6366f1;
+        --ar-primary-light: #818cf8;
+        --ar-accent: #22d3ee;
+        --ar-text: #e2e8f0;
+        --ar-text-dim: #94a3b8;
+        --ar-text-muted: #64748b;
+        --ar-success: #34d399;
+        --ar-warning: #fbbf24;
+        --ar-page: #f472b6;
+        --ar-param: #fb923c;
+        --ar-dot: #a78bfa;
+        --ar-intent: #22d3ee;
+        --ar-code-bg: #0d1321;
+        --ar-radius: 12px;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+      }
+      body {
+        overflow-x: hidden;
+      }
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--ar-bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--ar-border);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--ar-text-muted);
+      }
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--ar-border) var(--ar-bg);
+      }
+      body,
+      .q-dark {
+        font-family: "Inter", sans-serif;
+        background: var(--ar-bg) !important;
+        color: var(--ar-text);
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+      .q-layout,
+      .q-page-container,
+      .q-page {
+        background: transparent !important;
+      }
+      code,
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+      }
+      .section {
+        padding: 100px 24px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .section-alt {
+        background: var(--ar-surface);
+      }
+      .section-title {
+        font-size: 2.4rem;
+        font-weight: 700;
+        margin-bottom: 16px;
+        background: linear-gradient(
+          135deg,
+          var(--ar-primary-light),
+          var(--ar-accent)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .section-subtitle {
+        font-size: 1.15rem;
+        color: var(--ar-text-dim);
+        max-width: 700px;
+        line-height: 1.8;
+      }
+      .code-block {
+        background: var(--ar-code-bg);
+        border: 1px solid var(--ar-border);
+        border-radius: 8px;
+        padding: 16px 20px;
+        overflow-x: auto;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.9rem;
+        color: var(--ar-accent);
+        line-height: 1.6;
+      }
+      .code-inline {
+        background: var(--ar-code-bg);
+        border: 1px solid var(--ar-border);
+        border-radius: 4px;
+        padding: 2px 8px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.85rem;
+        color: var(--ar-accent);
+      }
+      .case-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .badge-page {
+        background: rgba(244, 114, 182, 0.15);
+        color: var(--ar-page);
+      }
+      .badge-param {
+        background: rgba(251, 146, 60, 0.15);
+        color: var(--ar-param);
+      }
+      .badge-dot {
+        background: rgba(167, 139, 250, 0.15);
+        color: var(--ar-dot);
+      }
+      .badge-intent {
+        background: rgba(34, 211, 238, 0.15);
+        color: var(--ar-intent);
+      }
+      .glow-card {
+        background: var(--ar-surface);
+        border: 1px solid var(--ar-border);
+        border-radius: var(--ar-radius);
+        padding: 32px;
+        transition:
+          border-color 0.3s,
+          box-shadow 0.3s;
+      }
+      .glow-card:hover {
+        border-color: var(--ar-primary);
+        box-shadow: 0 0 30px rgba(99, 102, 241, 0.08);
+      }
+      .flow-arrow {
+        color: var(--ar-primary-light);
+        font-size: 1.4rem;
+      }
+      .gradient-text {
+        background: linear-gradient(
+          135deg,
+          var(--ar-primary-light),
+          var(--ar-accent)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .nav-link {
+        color: var(--ar-text-dim);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: color 0.2s;
+        padding: 8px 12px;
+      }
+      .nav-link:hover {
+        color: var(--ar-text);
+      }
+      @media (max-width: 768px) {
+        .section {
+          padding: 60px 16px;
+        }
+        .section-title {
+          font-size: 1.8rem;
+        }
+      }
+      .playground-panel {
+        background: var(--ar-code-bg);
+        border: 1px solid var(--ar-border);
+        border-radius: 8px;
+        min-height: 200px;
+      }
+      .playground-label {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--ar-text-muted);
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      .preset-btn {
+        background: var(--ar-surface-2);
+        border: 1px solid var(--ar-border);
+        color: var(--ar-text-dim);
+        border-radius: 6px;
+        padding: 6px 14px;
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: "JetBrains Mono", monospace;
+      }
+      .preset-btn:hover {
+        border-color: var(--ar-primary);
+        color: var(--ar-text);
+      }
+      .step-number {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--ar-primary),
+          var(--ar-accent)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1rem;
+        flex-shrink: 0;
+      }
+      .comparison-row {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 16px;
+        align-items: center;
+      }
+      @media (max-width: 768px) {
+        .comparison-row {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+      }
+      .faq-item {
+        border-bottom: 1px solid var(--ar-border);
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <q-layout view="hHh lpr fFf">
+        <!-- Navbar -->
+        <q-header
+          class="bg-transparent"
+          style="
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--ar-border);
+          "
+        >
+          <q-toolbar
+            style="max-width: 1200px; margin: 0 auto; padding: 8px 24px"
+          >
+            <q-toolbar-title class="text-weight-bold" style="font-size: 1.1rem">
+              <span class="gradient-text">~</span> Anchor Routing
+            </q-toolbar-title>
+            <div class="row items-center q-gutter-x-xs gt-sm">
+              <a class="nav-link" href="#cases">Cases</a>
+              <a class="nav-link" href="#playground">Playground</a>
+              <a class="nav-link" href="#how">How it works</a>
+              <a class="nav-link" href="#api">API</a>
+              <a class="nav-link" href="#faq">FAQ</a>
+            </div>
+            <q-space class="lt-md" />
+            <q-btn
+              flat
+              dense
+              round
+              icon="menu"
+              class="lt-md"
+              color="grey-5"
+              @click="mobileMenu = !mobileMenu"
+            />
+            <q-btn
+              unelevated
+              no-caps
+              label="GitHub"
+              color="white"
+              text-color="dark"
+              size="sm"
+              class="q-ml-md gt-sm"
+              href="https://github.com/nextera-one/anchor-routing"
+              target="_blank"
+              style="border-radius: 8px; font-weight: 600"
+            />
+          </q-toolbar>
+          <!-- Mobile menu -->
+          <div
+            v-if="mobileMenu"
+            class="lt-md"
+            style="
+              padding: 0 24px 16px;
+              display: flex;
+              flex-direction: column;
+              gap: 4px;
+            "
+          >
+            <a class="nav-link" href="#cases" @click="mobileMenu = false"
+              >Cases</a
+            >
+            <a class="nav-link" href="#playground" @click="mobileMenu = false"
+              >Playground</a
+            >
+            <a class="nav-link" href="#how" @click="mobileMenu = false"
+              >How it works</a
+            >
+            <a class="nav-link" href="#api" @click="mobileMenu = false">API</a>
+            <a class="nav-link" href="#faq" @click="mobileMenu = false">FAQ</a>
+          </div>
+        </q-header>
+
+        <q-page-container>
+          <!-- ==================== HERO ==================== -->
+          <section
+            class="section"
+            style="padding-top: 140px; padding-bottom: 80px"
+          >
+            <div class="hero-grid">
+              <div>
+                <div style="margin-bottom: 20px">
+                  <span
+                    class="case-badge badge-intent"
+                    style="font-size: 0.8rem"
+                    >v0.1.0</span
+                  >
+                </div>
+                <h1
+                  style="
+                    font-size: 3.2rem;
+                    font-weight: 800;
+                    line-height: 1.15;
+                    margin-bottom: 20px;
+                  "
+                >
+                  Routing that<br /><span class="gradient-text"
+                    >means more.</span
+                  >
+                </h1>
+                <p
+                  style="
+                    font-size: 1.15rem;
+                    color: var(--ar-text-dim);
+                    max-width: 520px;
+                    margin-bottom: 12px;
+                    line-height: 1.8;
+                  "
+                >
+                  <strong style="color: var(--ar-text)"
+                    >Anchor Routing SDK</strong
+                  >
+                  is a symbolic routing layer that turns URLs from plain
+                  locations into structured navigation instructions.
+                </p>
+                <p
+                  style="
+                    font-size: 0.95rem;
+                    color: var(--ar-text-muted);
+                    max-width: 520px;
+                    margin-bottom: 36px;
+                    line-height: 1.8;
+                  "
+                >
+                  Build routing that is compact, semantic, framework-agnostic,
+                  and app-controlled. Use simple page anchors, symbolic route
+                  keys, dot namespaces, and intent-style bindings — all resolved
+                  into native router destinations.
+                </p>
+                <div class="row q-gutter-sm" style="margin-bottom: 16px">
+                  <q-btn
+                    unelevated
+                    no-caps
+                    label="Get Started"
+                    size="md"
+                    style="
+                      background: linear-gradient(
+                        135deg,
+                        var(--ar-primary),
+                        #7c3aed
+                      );
+                      color: white;
+                      border-radius: 10px;
+                      padding: 10px 28px;
+                      font-weight: 600;
+                    "
+                    href="https://github.com/nextera-one/anchor-routing"
+                    target="_blank"
+                  />
+                  <q-btn
+                    outline
+                    no-caps
+                    label="Open Playground"
+                    size="md"
+                    style="
+                      border-color: var(--ar-border);
+                      color: var(--ar-text-dim);
+                      border-radius: 10px;
+                      padding: 10px 28px;
+                      font-weight: 500;
+                    "
+                    @click="scrollTo('playground')"
+                  />
+                </div>
+                <p style="font-size: 0.8rem; color: var(--ar-text-muted)">
+                  Works with Vue, React, Framework7, and any router that can
+                  accept resolved navigation targets.
+                </p>
+              </div>
+              <!-- Hero code preview -->
+              <div>
+                <q-tabs
+                  v-model="heroTab"
+                  dense
+                  no-caps
+                  active-color="white"
+                  indicator-color="indigo-4"
+                  style="
+                    margin-bottom: 0;
+                    background: var(--ar-surface);
+                    border-radius: 10px 10px 0 0;
+                    border: 1px solid var(--ar-border);
+                    border-bottom: none;
+                  "
+                >
+                  <q-tab name="page" style="min-width: 0">
+                    <span
+                      class="case-badge badge-page"
+                      style="font-size: 0.65rem"
+                      >Page</span
+                    >
+                  </q-tab>
+                  <q-tab name="param" style="min-width: 0">
+                    <span
+                      class="case-badge badge-param"
+                      style="font-size: 0.65rem"
+                      >Param</span
+                    >
+                  </q-tab>
+                  <q-tab name="dot" style="min-width: 0">
+                    <span
+                      class="case-badge badge-dot"
+                      style="font-size: 0.65rem"
+                      >Dot</span
+                    >
+                  </q-tab>
+                  <q-tab name="intent" style="min-width: 0">
+                    <span
+                      class="case-badge badge-intent"
+                      style="font-size: 0.65rem"
+                      >Intent</span
+                    >
+                  </q-tab>
+                </q-tabs>
+                <div
+                  class="code-block"
+                  style="
+                    border-radius: 0 0 10px 10px;
+                    padding: 24px;
+                    font-size: 1rem;
+                    min-height: 180px;
+                  "
+                >
+                  <div v-if="heroTab === 'page'">
+                    <div
+                      style="color: var(--ar-text-muted); margin-bottom: 12px"
+                    >
+                      // Page Case — contextual section
+                    </div>
+                    <div>
+                      <span style="color: var(--ar-page)">/settings</span
+                      ><span style="color: var(--ar-text-muted)">~</span
+                      ><span style="color: var(--ar-accent)">security</span>
+                    </div>
+                    <div
+                      style="
+                        margin-top: 16px;
+                        color: var(--ar-text-muted);
+                        font-size: 0.85rem;
+                      "
+                    >
+                      → page: <span style="color: var(--ar-page)">settings</span
+                      ><br />
+                      → section:
+                      <span style="color: var(--ar-accent)">security</span>
+                    </div>
+                  </div>
+                  <div v-if="heroTab === 'param'">
+                    <div
+                      style="color: var(--ar-text-muted); margin-bottom: 12px"
+                    >
+                      // Param Case — positional args
+                    </div>
+                    <div>
+                      <span style="color: var(--ar-text-muted)">/~</span
+                      ><span style="color: var(--ar-param)">profile</span
+                      ><span style="color: var(--ar-text-muted)">;</span
+                      ><span style="color: var(--ar-accent)">42</span>
+                    </div>
+                    <div
+                      style="
+                        margin-top: 16px;
+                        color: var(--ar-text-muted);
+                        font-size: 0.85rem;
+                      "
+                    >
+                      → key: <span style="color: var(--ar-param)">profile</span
+                      ><br />
+                      → args: [<span style="color: var(--ar-accent)">"42"</span
+                      >]
+                    </div>
+                  </div>
+                  <div v-if="heroTab === 'dot'">
+                    <div
+                      style="color: var(--ar-text-muted); margin-bottom: 12px"
+                    >
+                      // Dot Case — namespaced keys
+                    </div>
+                    <div>
+                      <span style="color: var(--ar-text-muted)">/~</span
+                      ><span style="color: var(--ar-dot)">billing</span
+                      ><span style="color: var(--ar-text-muted)">.</span
+                      ><span style="color: var(--ar-dot)">invoice</span
+                      ><span style="color: var(--ar-text-muted)">.</span
+                      ><span style="color: var(--ar-dot)">list</span>
+                    </div>
+                    <div
+                      style="
+                        margin-top: 16px;
+                        color: var(--ar-text-muted);
+                        font-size: 0.85rem;
+                      "
+                    >
+                      → key:
+                      <span style="color: var(--ar-dot)"
+                        >billing.invoice.list</span
+                      ><br />
+                      → tokens: [<span style="color: var(--ar-dot)"
+                        >"billing"</span
+                      >, <span style="color: var(--ar-dot)">"invoice"</span>,
+                      <span style="color: var(--ar-dot)">"list"</span>]
+                    </div>
+                  </div>
+                  <div v-if="heroTab === 'intent'">
+                    <div
+                      style="color: var(--ar-text-muted); margin-bottom: 12px"
+                    >
+                      // Intent Case — semantic bindings
+                    </div>
+                    <div>
+                      <span style="color: var(--ar-text-muted)">/~</span
+                      ><span style="color: var(--ar-intent)">search</span
+                      ><span style="color: var(--ar-text-muted)">;</span
+                      ><span style="color: var(--ar-warning)">id</span
+                      ><span style="color: var(--ar-text-muted)">.</span
+                      ><span style="color: var(--ar-accent)">42</span
+                      ><span style="color: var(--ar-text-muted)">;</span
+                      ><span style="color: var(--ar-warning)">t</span
+                      ><span style="color: var(--ar-text-muted)">.</span
+                      ><span style="color: var(--ar-accent)">hello</span>
+                    </div>
+                    <div
+                      style="
+                        margin-top: 16px;
+                        color: var(--ar-text-muted);
+                        font-size: 0.85rem;
+                      "
+                    >
+                      → key: <span style="color: var(--ar-intent)">search</span
+                      ><br />
+                      → namedArgs: {
+                      <span style="color: var(--ar-warning)">id</span>:
+                      <span style="color: var(--ar-accent)">"42"</span>,
+                      <span style="color: var(--ar-warning)">t</span>:
+                      <span style="color: var(--ar-accent)">"hello"</span> }
+                    </div>
+                  </div>
+                </div>
+                <p
+                  style="
+                    text-align: center;
+                    margin-top: 12px;
+                    font-size: 0.8rem;
+                    color: var(--ar-text-muted);
+                  "
+                >
+                  One SDK. Four anchor cases. One resolver core.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== WHAT IS IT ==================== -->
+          <section class="section-alt">
+            <div class="section">
+              <h2 class="section-title">A routing language above the URL</h2>
+              <p class="section-subtitle" style="margin-bottom: 32px">
+                Traditional routing treats the URL as a location. Anchor Routing
+                treats it as an
+                <strong style="color: var(--ar-text)">instruction</strong>.
+              </p>
+              <p class="section-subtitle" style="margin-bottom: 40px">
+                Instead of coupling navigation directly to path structure,
+                Anchor Routing adds a symbolic layer that can be parsed,
+                validated, resolved through a registry, and translated into
+                standard router destinations.
+              </p>
+              <div class="glow-card" style="max-width: 680px">
+                <p
+                  style="
+                    font-size: 1rem;
+                    color: var(--ar-text);
+                    font-weight: 500;
+                  "
+                >
+                  <span class="gradient-text" style="font-weight: 700"
+                    >Anchor Routing</span
+                  >
+                  is a routing abstraction layer that parses anchor-style URL
+                  patterns and resolves them into native router destinations
+                  through a controlled registry.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== WHY IT EXISTS ==================== -->
+          <section class="section">
+            <h2 class="section-title">Why build Anchor Routing?</h2>
+            <p class="section-subtitle" style="margin-bottom: 40px">
+              Modern routing is powerful, but it is still mostly path-based.
+              Many applications need more than that.
+            </p>
+            <div class="row q-gutter-md" style="flex-wrap: wrap">
+              <div
+                v-for="item in whyItems"
+                :key="item"
+                class="glow-card"
+                style="flex: 1; min-width: 220px; padding: 24px"
+              >
+                <q-icon
+                  name="check_circle"
+                  color="green-4"
+                  size="20px"
+                  style="margin-bottom: 8px"
+                />
+                <p style="font-size: 0.95rem; color: var(--ar-text)">
+                  {{ item }}
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== THE PROBLEM ==================== -->
+          <section class="section-alt">
+            <div class="section">
+              <h2 class="section-title">The limits of standard routing</h2>
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                  gap: 32px;
+                  margin-top: 32px;
+                "
+              >
+                <div class="glow-card" style="border-color: var(--ar-success)">
+                  <h3
+                    style="
+                      color: var(--ar-success);
+                      font-size: 1rem;
+                      margin-bottom: 16px;
+                      font-weight: 600;
+                    "
+                  >
+                    Traditional routing is great for
+                  </h3>
+                  <ul style="list-style: none; padding: 0">
+                    <li
+                      v-for="item in traditionalGood"
+                      :key="item"
+                      style="
+                        padding: 6px 0;
+                        color: var(--ar-text-dim);
+                        font-size: 0.95rem;
+                      "
+                    >
+                      <q-icon
+                        name="check"
+                        color="green-4"
+                        size="16px"
+                        style="margin-right: 8px"
+                      />{{ item }}
+                    </li>
+                  </ul>
+                </div>
+                <div class="glow-card" style="border-color: var(--ar-warning)">
+                  <h3
+                    style="
+                      color: var(--ar-warning);
+                      font-size: 1rem;
+                      margin-bottom: 16px;
+                      font-weight: 600;
+                    "
+                  >
+                    But it becomes awkward when you want
+                  </h3>
+                  <ul style="list-style: none; padding: 0">
+                    <li
+                      v-for="item in traditionalBad"
+                      :key="item"
+                      style="
+                        padding: 6px 0;
+                        color: var(--ar-text-dim);
+                        font-size: 0.95rem;
+                      "
+                    >
+                      <q-icon
+                        name="arrow_forward"
+                        color="amber-4"
+                        size="16px"
+                        style="margin-right: 8px"
+                      />{{ item }}
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <p
+                style="
+                  margin-top: 32px;
+                  color: var(--ar-text-muted);
+                  font-size: 0.95rem;
+                "
+              >
+                Anchor Routing does not replace standard routing. It gives you a
+                new layer on top of it.
+              </p>
+            </div>
+          </section>
+
+          <!-- ==================== FOUR CASES ==================== -->
+          <section class="section" id="cases">
+            <h2 class="section-title">Four anchor cases. One mental model.</h2>
+            <p class="section-subtitle" style="margin-bottom: 48px">
+              Anchor Routing supports four official forms called
+              <strong style="color: var(--ar-text)">cases</strong>. Each serves
+              a different navigation style, but all resolve through the same
+              parser and registry core.
+            </p>
+
+            <div style="display: grid; gap: 24px">
+              <!-- Page Case -->
+              <div class="glow-card">
+                <div class="row items-center q-gutter-sm q-mb-md">
+                  <span class="case-badge badge-page">Page Case</span>
+                  <span class="code-inline">/page~section</span>
+                </div>
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                    gap: 24px;
+                  "
+                >
+                  <div>
+                    <p style="color: var(--ar-text-dim); margin-bottom: 16px">
+                      Use when the user stays within the same conceptual page
+                      but wants a contextual section, panel, or focus area.
+                    </p>
+                    <div class="code-block" style="margin-bottom: 12px">
+                      <div>/settings~security</div>
+                      <div>/about~team</div>
+                      <div>/dashboard~analytics</div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--ar-text-muted)">
+                      Best for: tabs, panels, page sections, drawer state,
+                      contextual views
+                    </p>
+                  </div>
+                  <div>
+                    <div class="playground-label">Resolution example</div>
+                    <div
+                      class="code-block"
+                      style="font-size: 0.85rem; color: var(--ar-text-dim)"
+                    >
+                      <div style="color: var(--ar-page)">
+                        /settings~security
+                      </div>
+                      <div style="margin-top: 8px">
+                        → page:
+                        <span style="color: var(--ar-text)">settings</span>
+                      </div>
+                      <div>
+                        → section:
+                        <span style="color: var(--ar-text)">security</span>
+                      </div>
+                      <div style="margin-top: 8px; color: var(--ar-accent)">
+                        → { name: 'settings', query: { tab: 'security' } }
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Param Case -->
+              <div class="glow-card">
+                <div class="row items-center q-gutter-sm q-mb-md">
+                  <span class="case-badge badge-param">Param Case</span>
+                  <span class="code-inline">/~key;arg1;arg2</span>
+                </div>
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                    gap: 24px;
+                  "
+                >
+                  <div>
+                    <p style="color: var(--ar-text-dim); margin-bottom: 16px">
+                      Use when you want compact route keys with ordered
+                      arguments resolved by registry bindings.
+                    </p>
+                    <div class="code-block" style="margin-bottom: 12px">
+                      <div>/~profile;42</div>
+                      <div>/~invoice;998</div>
+                      <div>/~searchpage;123;hello</div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--ar-text-muted)">
+                      Best for: compact app-internal routes, fixed positional
+                      arguments
+                    </p>
+                  </div>
+                  <div>
+                    <div class="playground-label">Resolution example</div>
+                    <div
+                      class="code-block"
+                      style="font-size: 0.85rem; color: var(--ar-text-dim)"
+                    >
+                      <div style="color: var(--ar-param)">/~profile;42</div>
+                      <div style="margin-top: 8px">
+                        → key:
+                        <span style="color: var(--ar-text)">profile</span>
+                      </div>
+                      <div>
+                        → args: [<span style="color: var(--ar-text)">"42"</span
+                        >]
+                      </div>
+                      <div style="margin-top: 8px; color: var(--ar-accent)">
+                        → { name: 'profile', params: { userId: '42' } }
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dot Case -->
+              <div class="glow-card">
+                <div class="row items-center q-gutter-sm q-mb-md">
+                  <span class="case-badge badge-dot">Dot Case</span>
+                  <span class="code-inline">/~namespace.subkey.action</span>
+                </div>
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                    gap: 24px;
+                  "
+                >
+                  <div>
+                    <p style="color: var(--ar-text-dim); margin-bottom: 16px">
+                      Use when you want namespaced symbolic routing using
+                      hierarchical keys.
+                    </p>
+                    <div class="code-block" style="margin-bottom: 12px">
+                      <div>/~billing.invoice.list</div>
+                      <div>/~workspace.members.invite</div>
+                      <div>/~settings.security.open</div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--ar-text-muted)">
+                      Best for: modular systems, namespaced route identity,
+                      protocol-like navigation
+                    </p>
+                  </div>
+                  <div>
+                    <div class="playground-label">Resolution example</div>
+                    <div
+                      class="code-block"
+                      style="font-size: 0.85rem; color: var(--ar-text-dim)"
+                    >
+                      <div style="color: var(--ar-dot)">
+                        /~billing.invoice.list
+                      </div>
+                      <div style="margin-top: 8px">
+                        → key:
+                        <span style="color: var(--ar-text)"
+                          >billing.invoice.list</span
+                        >
+                      </div>
+                      <div>
+                        → tokens: [<span style="color: var(--ar-text)"
+                          >"billing"</span
+                        >, <span style="color: var(--ar-text)">"invoice"</span>,
+                        <span style="color: var(--ar-text)">"list"</span>]
+                      </div>
+                      <div style="margin-top: 8px; color: var(--ar-accent)">
+                        → { name: 'billing-invoice-list' }
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Intent Case -->
+              <div
+                class="glow-card"
+                style="border-color: rgba(34, 211, 238, 0.3)"
+              >
+                <div class="row items-center q-gutter-sm q-mb-md">
+                  <span class="case-badge badge-intent">Intent Case</span>
+                  <span class="code-inline">/~key;name.value;name.value</span>
+                  <q-badge
+                    color="cyan-9"
+                    text-color="white"
+                    label="recommended"
+                    style="font-size: 0.65rem"
+                  />
+                </div>
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                    gap: 24px;
+                  "
+                >
+                  <div>
+                    <p style="color: var(--ar-text-dim); margin-bottom: 16px">
+                      Use when you want semantic labeled bindings instead of raw
+                      positional arguments. This is the most extensible case in
+                      Anchor Routing.
+                    </p>
+                    <div class="code-block" style="margin-bottom: 12px">
+                      <div>/~search;id.42;t.hello</div>
+                      <div>/~profile;id.77</div>
+                      <div>/~billing.invoice.list;status.pending</div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--ar-text-muted)">
+                      Best for: self-describing routes, semantic navigation,
+                      future-proof patterns
+                    </p>
+                  </div>
+                  <div>
+                    <div class="playground-label">Resolution example</div>
+                    <div
+                      class="code-block"
+                      style="font-size: 0.85rem; color: var(--ar-text-dim)"
+                    >
+                      <div style="color: var(--ar-intent)">
+                        /~search;id.42;t.hello
+                      </div>
+                      <div style="margin-top: 8px">
+                        → key: <span style="color: var(--ar-text)">search</span>
+                      </div>
+                      <div>
+                        → namedArgs: {
+                        <span style="color: var(--ar-warning)">id</span>:
+                        <span style="color: var(--ar-text)">"42"</span>,
+                        <span style="color: var(--ar-warning)">t</span>:
+                        <span style="color: var(--ar-text)">"hello"</span> }
+                      </div>
+                      <div style="margin-top: 8px; color: var(--ar-accent)">
+                        → { name: 'search', query: { userId: '42', text: 'hello'
+                        } }
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== COMPARISON ==================== -->
+          <section class="section-alt">
+            <div class="section">
+              <h2 class="section-title">Standard routing vs Anchor Routing</h2>
+              <div style="display: grid; gap: 20px; margin-top: 40px">
+                <div
+                  v-for="comp in comparisons"
+                  :key="comp.traditional"
+                  class="comparison-row"
+                >
+                  <div class="code-block" style="text-align: center">
+                    <div
+                      style="
+                        color: var(--ar-text-muted);
+                        font-size: 0.7rem;
+                        margin-bottom: 4px;
+                      "
+                    >
+                      TRADITIONAL
+                    </div>
+                    <div style="color: var(--ar-text-dim)">
+                      {{ comp.traditional }}
+                    </div>
+                  </div>
+                  <div style="text-align: center">
+                    <q-icon name="arrow_forward" class="flow-arrow gt-sm" />
+                    <q-icon name="arrow_downward" class="flow-arrow lt-md" />
+                  </div>
+                  <div
+                    class="code-block"
+                    style="text-align: center; border-color: var(--ar-primary)"
+                  >
+                    <div
+                      style="
+                        color: var(--ar-primary-light);
+                        font-size: 0.7rem;
+                        margin-bottom: 4px;
+                      "
+                    >
+                      ANCHOR
+                    </div>
+                    <div style="color: var(--ar-accent)">{{ comp.anchor }}</div>
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top: 40px; text-align: center">
+                <p style="color: var(--ar-text-dim); font-size: 1rem">
+                  Traditional routing answers:
+                  <strong style="color: var(--ar-text)"
+                    >Where is the page?</strong
+                  >
+                </p>
+                <p style="font-size: 1.1rem; margin-top: 8px">
+                  Anchor Routing answers:
+                  <strong class="gradient-text"
+                    >What route meaning should the system resolve?</strong
+                  >
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== PLAYGROUND ==================== -->
+          <section class="section" id="playground">
+            <h2 class="section-title">Try it in the playground</h2>
+            <p class="section-subtitle" style="margin-bottom: 24px">
+              Type any anchor route and see how it gets parsed and resolved.
+            </p>
+
+            <!-- Presets -->
+            <div
+              class="row q-gutter-sm"
+              style="margin-bottom: 24px; flex-wrap: wrap"
+            >
+              <button
+                v-for="preset in presets"
+                :key="preset.label"
+                class="preset-btn"
+                @click="playgroundInput = preset.value"
+              >
+                {{ preset.label }}
+              </button>
+            </div>
+
+            <!-- Input -->
+            <div style="margin-bottom: 24px">
+              <q-input
+                v-model="playgroundInput"
+                outlined
+                dark
+                dense
+                placeholder="Enter an anchor route... e.g. /settings~security"
+                style="
+                  font-family: &quot;JetBrains Mono&quot;, monospace;
+                  font-size: 0.95rem;
+                "
+                input-style="color: var(--ar-accent);"
+                bg-color="grey-10"
+              >
+                <template v-slot:prepend>
+                  <q-icon name="terminal" color="grey-6" />
+                </template>
+                <template v-slot:append>
+                  <q-badge
+                    v-if="parsedResult && !parseError"
+                    :color="caseColor"
+                    :label="parsedResult.mode"
+                    style="font-size: 0.7rem"
+                  />
+                </template>
+              </q-input>
+            </div>
+
+            <!-- Results -->
+            <div
+              style="
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 20px;
+              "
+            >
+              <div class="playground-panel" style="padding: 20px">
+                <div class="playground-label">Parsed Instruction</div>
+                <div
+                  v-if="parseError"
+                  style="
+                    color: #f87171;
+                    font-family: &quot;JetBrains Mono&quot;, monospace;
+                    font-size: 0.85rem;
+                  "
+                >
+                  {{ parseError }}
+                </div>
+                <div
+                  v-else-if="!playgroundInput.trim()"
+                  style="color: var(--ar-text-muted); font-size: 0.85rem"
+                >
+                  Enter an anchor route to see how it parses and resolves.<br />
+                  Try
+                  <code
+                    style="color: var(--ar-accent); cursor: pointer"
+                    @click="playgroundInput = '/settings~security'"
+                    >/settings~security</code
+                  >
+                  or
+                  <code
+                    style="color: var(--ar-accent); cursor: pointer"
+                    @click="playgroundInput = '/~search;id.42;t.hello'"
+                    >/~search;id.42;t.hello</code
+                  >.
+                </div>
+                <pre
+                  v-else
+                  style="
+                    color: var(--ar-text);
+                    font-family: &quot;JetBrains Mono&quot;, monospace;
+                    font-size: 0.85rem;
+                    white-space: pre-wrap;
+                    margin: 0;
+                  "
+                >
+{{ formattedParsed }}</pre
+                >
+              </div>
+              <div class="playground-panel" style="padding: 20px">
+                <div class="playground-label">Resolved Router Target</div>
+                <div
+                  v-if="!playgroundInput.trim() || parseError"
+                  style="color: var(--ar-text-muted); font-size: 0.85rem"
+                >
+                  Resolution output will appear here.
+                </div>
+                <pre
+                  v-else
+                  style="
+                    color: var(--ar-accent);
+                    font-family: &quot;JetBrains Mono&quot;, monospace;
+                    font-size: 0.85rem;
+                    white-space: pre-wrap;
+                    margin: 0;
+                  "
+                >
+{{ formattedResolved }}</pre
+                >
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== HOW IT WORKS ==================== -->
+          <section class="section-alt" id="how">
+            <div class="section">
+              <h2 class="section-title">How Anchor Routing works</h2>
+              <div
+                style="
+                  display: grid;
+                  gap: 0;
+                  margin-top: 40px;
+                  max-width: 600px;
+                "
+              >
+                <div
+                  v-for="(step, idx) in steps"
+                  :key="step.title"
+                  style="
+                    display: flex;
+                    gap: 20px;
+                    padding-bottom: 32px;
+                    position: relative;
+                  "
+                >
+                  <div
+                    style="
+                      display: flex;
+                      flex-direction: column;
+                      align-items: center;
+                    "
+                  >
+                    <div class="step-number">{{ idx + 1 }}</div>
+                    <div
+                      v-if="idx < steps.length - 1"
+                      style="
+                        width: 2px;
+                        flex: 1;
+                        background: var(--ar-border);
+                        margin-top: 8px;
+                      "
+                    ></div>
+                  </div>
+                  <div style="padding-top: 6px">
+                    <h4 style="font-weight: 600; margin-bottom: 4px">
+                      {{ step.title }}
+                    </h4>
+                    <p style="color: var(--ar-text-dim); font-size: 0.95rem">
+                      {{ step.desc }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="code-block"
+                style="
+                  max-width: 600px;
+                  margin-top: 16px;
+                  text-align: center;
+                  font-size: 0.95rem;
+                "
+              >
+                Anchor URL →
+                <span style="color: var(--ar-primary-light)">Parse</span> →
+                <span style="color: var(--ar-warning)">Validate</span> →
+                <span style="color: var(--ar-accent)">Resolve</span> →
+                <span style="color: var(--ar-success)"
+                  >Native Router Target</span
+                >
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== REGISTRY ==================== -->
+          <section class="section">
+            <h2 class="section-title">Centralized route meaning</h2>
+            <p class="section-subtitle" style="margin-bottom: 16px">
+              Anchor Routing keeps route meaning in a registry instead of
+              scattering it across raw strings and ad-hoc path logic.
+            </p>
+            <div
+              class="row q-gutter-sm"
+              style="margin-bottom: 32px; flex-wrap: wrap"
+            >
+              <div
+                v-for="item in registryFeatures"
+                :key="item"
+                style="
+                  padding: 6px 14px;
+                  border: 1px solid var(--ar-border);
+                  border-radius: 20px;
+                  font-size: 0.85rem;
+                  color: var(--ar-text-dim);
+                "
+              >
+                {{ item }}
+              </div>
+            </div>
+            <div class="code-block" style="max-width: 680px">
+              <pre style="margin: 0; color: var(--ar-text)">const registry = {
+  <span style="color: var(--ar-intent);">search</span>: {
+    name: <span style="color: var(--ar-success);">'search'</span>,
+    namedBind: {
+      userId: <span style="color: var(--ar-warning);">'id'</span>,
+      text: <span style="color: var(--ar-warning);">'t'</span>
+    },
+    title: <span style="color: var(--ar-success);">'Search'</span>
+  },
+  <span style="color: var(--ar-dot);">'billing.invoice.list'</span>: {
+    name: <span style="color: var(--ar-success);">'billing-invoice-list'</span>,
+    title: <span style="color: var(--ar-success);">'Invoices'</span>
+  }
+}</pre>
+            </div>
+          </section>
+
+          <!-- ==================== FRAMEWORKS ==================== -->
+          <section class="section-alt">
+            <div class="section">
+              <h2 class="section-title">Use it with your stack</h2>
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                  gap: 20px;
+                  margin-top: 40px;
+                "
+              >
+                <div
+                  v-for="fw in frameworks"
+                  :key="fw.name"
+                  class="glow-card"
+                  style="text-align: center; padding: 32px 24px"
+                >
+                  <div style="font-size: 2rem; margin-bottom: 12px">
+                    {{ fw.icon }}
+                  </div>
+                  <h4 style="font-weight: 600; margin-bottom: 8px">
+                    {{ fw.name }}
+                  </h4>
+                  <p
+                    style="
+                      color: var(--ar-text-dim);
+                      font-size: 0.9rem;
+                      margin-bottom: 12px;
+                    "
+                  >
+                    {{ fw.desc }}
+                  </p>
+                  <span class="code-inline" style="font-size: 0.8rem"
+                    >{{ fw.pkg }}</span
+                  >
+                </div>
+              </div>
+              <p
+                style="
+                  text-align: center;
+                  margin-top: 24px;
+                  color: var(--ar-text-muted);
+                  font-size: 0.9rem;
+                "
+              >
+                The parser and resolver live in the core package. Framework
+                adapters stay thin.
+              </p>
+            </div>
+          </section>
+
+          <!-- ==================== API PREVIEW ==================== -->
+          <section class="section" id="api">
+            <h2 class="section-title">Simple API surface</h2>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 24px;
+                margin-top: 40px;
+              "
+            >
+              <div>
+                <div class="playground-label" style="margin-bottom: 12px">
+                  Core
+                </div>
+                <div class="code-block">
+                  <pre style="margin: 0; color: var(--ar-text)">
+parseAnchor(input)
+serializeAnchor(instruction)
+validateAnchor(input)
+resolveAnchor(input, registry)
+
+buildPageAnchor(page, section)
+buildParamAnchor(key, args)
+buildDotAnchor(tokens)
+buildIntentAnchor(key, namedArgs)</pre
+                  >
+                </div>
+              </div>
+              <div>
+                <div class="playground-label" style="margin-bottom: 12px">
+                  Vue / Quasar Helpers
+                </div>
+                <div class="code-block">
+                  <pre style="margin: 0; color: var(--ar-text)">
+pushAnchor(router, input, registry)
+replaceAnchor(router, input, registry)
+useAnchorRoute()
+useResolvedAnchor(registry)
+createAnchorGuard(registry)
+createAnchorTabSync(page)
+createAnchorMenuItems(registry)
+buildAnchorBreadcrumbs(input, registry)</pre
+                  >
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== USE CASES ==================== -->
+          <section class="section-alt">
+            <div class="section">
+              <h2 class="section-title">Where Anchor Routing fits best</h2>
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                  gap: 32px;
+                  margin-top: 40px;
+                "
+              >
+                <div
+                  class="glow-card"
+                  style="border-color: rgba(52, 211, 153, 0.3)"
+                >
+                  <h3
+                    style="
+                      color: var(--ar-success);
+                      font-size: 1rem;
+                      margin-bottom: 16px;
+                      font-weight: 600;
+                    "
+                  >
+                    Good fit
+                  </h3>
+                  <ul style="list-style: none; padding: 0">
+                    <li
+                      v-for="item in useCasesGood"
+                      :key="item"
+                      style="
+                        padding: 6px 0;
+                        color: var(--ar-text-dim);
+                        font-size: 0.95rem;
+                      "
+                    >
+                      <q-icon
+                        name="check_circle"
+                        color="green-4"
+                        size="16px"
+                        style="margin-right: 8px"
+                      />{{ item }}
+                    </li>
+                  </ul>
+                </div>
+                <div class="glow-card">
+                  <h3
+                    style="
+                      color: var(--ar-text-muted);
+                      font-size: 1rem;
+                      margin-bottom: 16px;
+                      font-weight: 600;
+                    "
+                  >
+                    Less ideal
+                  </h3>
+                  <ul style="list-style: none; padding: 0">
+                    <li
+                      v-for="item in useCasesBad"
+                      :key="item"
+                      style="
+                        padding: 6px 0;
+                        color: var(--ar-text-muted);
+                        font-size: 0.95rem;
+                      "
+                    >
+                      <q-icon
+                        name="remove_circle_outline"
+                        color="grey-6"
+                        size="16px"
+                        style="margin-right: 8px"
+                      />{{ item }}
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <p
+                style="
+                  margin-top: 32px;
+                  color: var(--ar-text-dim);
+                  font-size: 1rem;
+                  text-align: center;
+                "
+              >
+                Anchor Routing shines where
+                <strong style="color: var(--ar-text)"
+                  >route meaning matters more than path shape</strong
+                >.
+              </p>
+            </div>
+          </section>
+
+          <!-- ==================== SECURITY NOTE ==================== -->
+          <section class="section">
+            <div
+              class="glow-card"
+              style="
+                max-width: 700px;
+                margin: 0 auto;
+                border-color: var(--ar-warning);
+                text-align: center;
+                padding: 40px;
+              "
+            >
+              <q-icon
+                name="shield"
+                color="amber-4"
+                size="36px"
+                style="margin-bottom: 16px"
+              />
+              <h3
+                style="font-size: 1.2rem; font-weight: 600; margin-bottom: 12px"
+              >
+                A routing layer, not a security layer
+              </h3>
+              <p
+                style="
+                  color: var(--ar-text-dim);
+                  font-size: 0.95rem;
+                  margin-bottom: 16px;
+                "
+              >
+                Anchor Routing can make route meaning more compact and less
+                casually readable, but it must never be treated as a security
+                boundary. Use your normal auth, permissions, backend
+                enforcement, and signed request controls for actual security.
+              </p>
+              <strong style="color: var(--ar-warning); font-size: 0.9rem"
+                >Symbolic routing is not authorization.</strong
+              >
+            </div>
+          </section>
+
+          <!-- ==================== FAQ ==================== -->
+          <section class="section-alt" id="faq">
+            <div class="section">
+              <h2 class="section-title">FAQ</h2>
+              <div style="max-width: 700px; margin-top: 40px">
+                <q-list>
+                  <q-expansion-item
+                    v-for="faq in faqs"
+                    :key="faq.q"
+                    :label="faq.q"
+                    header-style="color: var(--ar-text); font-weight: 500; font-size: 1rem; padding: 16px 0; border-bottom: 1px solid var(--ar-border);"
+                    expand-icon-class="text-grey-5"
+                    dense
+                  >
+                    <div
+                      style="
+                        padding: 12px 0 20px;
+                        color: var(--ar-text-dim);
+                        font-size: 0.95rem;
+                        line-height: 1.7;
+                      "
+                    >
+                      {{ faq.a }}
+                    </div>
+                  </q-expansion-item>
+                </q-list>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== FINAL CTA ==================== -->
+          <section
+            class="section"
+            style="text-align: center; padding-bottom: 120px"
+          >
+            <h2
+              style="font-size: 2.8rem; font-weight: 800; margin-bottom: 16px"
+            >
+              Make routes <span class="gradient-text">mean more</span>
+            </h2>
+            <p
+              style="
+                color: var(--ar-text-dim);
+                font-size: 1.1rem;
+                max-width: 600px;
+                margin: 0 auto 36px;
+                line-height: 1.8;
+              "
+            >
+              Build a routing layer that is symbolic, semantic, and
+              framework-agnostic — while still resolving cleanly into native
+              routers.
+            </p>
+            <div class="row justify-center q-gutter-sm">
+              <q-btn
+                unelevated
+                no-caps
+                label="Start Building"
+                size="lg"
+                style="
+                  background: linear-gradient(
+                    135deg,
+                    var(--ar-primary),
+                    #7c3aed
+                  );
+                  color: white;
+                  border-radius: 12px;
+                  padding: 12px 36px;
+                  font-weight: 600;
+                "
+                href="https://github.com/nextera-one/anchor-routing"
+                target="_blank"
+              />
+              <q-btn
+                outline
+                no-caps
+                label="Try the Playground"
+                size="lg"
+                style="
+                  border-color: var(--ar-border);
+                  color: var(--ar-text-dim);
+                  border-radius: 12px;
+                  padding: 12px 36px;
+                  font-weight: 500;
+                "
+                @click="scrollTo('playground')"
+              />
+            </div>
+            <p
+              style="
+                margin-top: 16px;
+                color: var(--ar-text-muted);
+                font-size: 0.85rem;
+              "
+            >
+              Anchor Routing SDK gives you structure without locking you away
+              from the web.
+            </p>
+          </section>
+
+          <!-- ==================== INSTALL BANNER ==================== -->
+          <section
+            style="
+              padding: 40px 24px;
+              border-top: 1px solid var(--ar-border);
+              border-bottom: 1px solid var(--ar-border);
+              text-align: center;
+            "
+          >
+            <div
+              class="code-block"
+              style="
+                display: inline-block;
+                font-size: 1rem;
+                padding: 16px 40px;
+                border-color: var(--ar-primary);
+              "
+            >
+              npm install
+              <span style="color: var(--ar-accent)"
+                >@nextera.one/anchor-routing</span
+              >
+            </div>
+          </section>
+
+          <!-- ==================== FOOTER ==================== -->
+          <footer style="padding: 60px 24px; text-align: center">
+            <p style="font-weight: 600; font-size: 1rem; margin-bottom: 4px">
+              <span class="gradient-text">~</span> Anchor Routing SDK
+            </p>
+            <p
+              style="
+                color: var(--ar-text-muted);
+                font-size: 0.85rem;
+                margin-bottom: 24px;
+              "
+            >
+              Symbolic routing for modern applications.
+            </p>
+            <div
+              class="row justify-center q-gutter-md"
+              style="margin-bottom: 24px"
+            >
+              <a
+                class="nav-link"
+                href="https://github.com/nextera-one/anchor-routing"
+                target="_blank"
+                >GitHub</a
+              >
+              <a
+                class="nav-link"
+                href="https://www.npmjs.com/package/@nextera.one/anchor-routing"
+                target="_blank"
+                >npm</a
+              >
+              <a class="nav-link" href="#cases">Cases</a>
+              <a class="nav-link" href="#playground">Playground</a>
+              <a class="nav-link" href="#api">API</a>
+              <a class="nav-link" href="#faq">FAQ</a>
+            </div>
+            <p style="color: var(--ar-text-muted); font-size: 0.8rem">
+              Anchor Routing resolves into native router targets. It complements
+              the web — it does not replace it.
+            </p>
+          </footer>
+        </q-page-container>
+      </q-layout>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/quasar@2/dist/quasar.umd.prod.js"></script>
+    <script>
+      // ── Inline Anchor Routing parser for the playground ──
+      const AnchorParser = (() => {
+        function normalize(input) {
+          let s = String(input || "").trim();
+          if (!s) return "";
+          const qi = s.search(/[?#]/);
+          if (qi >= 0) s = s.slice(0, qi);
+          if (!s.startsWith("/")) s = "/" + s;
+          s = s.replace(/\/{2,}/g, "/");
+          if (s.length > 1 && s.endsWith("/")) s = s.slice(0, -1);
+          return s;
+        }
+
+        function parse(input) {
+          const n = normalize(input);
+          if (!n) return { error: "Empty input" };
+
+          // Page case: /page~section (NOT starting with /~)
+          if (!n.startsWith("/~") && n.includes("~")) {
+            const body = n.slice(1);
+            if (body.includes("/"))
+              return {
+                error: "Page Case must be a single segment: /page~section",
+              };
+            const parts = body.split("~");
+            if (parts.length !== 2 || !parts[0] || !parts[1]) {
+              return { error: "Page Case requires exactly /page~section" };
+            }
+            return {
+              mode: "page",
+              raw: n,
+              page: decodeURIComponent(parts[0]),
+              section: decodeURIComponent(parts[1]),
+            };
+          }
+
+          if (!n.startsWith("/~")) return { error: "Not an Anchor Route" };
+
+          const capsule = n.slice(2);
+          if (!capsule || capsule.includes("/"))
+            return { error: "Capsule must be /~key or /~key;payload" };
+          const [rawKey, ...payload] = capsule.split(";");
+          if (!rawKey) return { error: "Route key cannot be empty" };
+
+          const key = decodeURIComponent(rawKey);
+
+          if (payload.length === 0) {
+            if (rawKey.includes(".")) {
+              const tokens = rawKey
+                .split(".")
+                .map((t) => decodeURIComponent(t));
+              if (tokens.some((t) => !t))
+                return { error: "Dot key has empty segment" };
+              return {
+                mode: "dot",
+                raw: n,
+                key: tokens.join("."),
+                pathTokens: tokens,
+              };
+            }
+            return { mode: "param", raw: n, key, args: [] };
+          }
+
+          // Check if payload items are name.value pairs
+          const allNamed = payload.every((p) => {
+            const di = p.indexOf(".");
+            return di > 0 && di < p.length - 1 && p.indexOf(".", di + 1) === -1;
+          });
+          const anyDot = payload.some((p) => p.includes("."));
+
+          if (anyDot) {
+            if (!allNamed)
+              return {
+                error: "Intent Case payload must all be name.value pairs",
+              };
+            const namedArgs = {};
+            for (const pair of payload) {
+              const di = pair.indexOf(".");
+              const name = decodeURIComponent(pair.slice(0, di));
+              const value = decodeURIComponent(pair.slice(di + 1));
+              if (namedArgs.hasOwnProperty(name))
+                return { error: `Duplicate named argument: ${name}` };
+              namedArgs[name] = value;
+            }
+            const keyTokens = rawKey
+              .split(".")
+              .map((t) => decodeURIComponent(t));
+            return {
+              mode: "intent",
+              raw: n,
+              key: keyTokens.join("."),
+              namedArgs,
+            };
+          }
+
+          const args = payload.map((a) => {
+            if (!a) return null;
+            return decodeURIComponent(a);
+          });
+          if (args.some((a) => a === null))
+            return { error: "Param Case does not allow empty arguments" };
+          const keyTokens = rawKey.split(".").map((t) => decodeURIComponent(t));
+          return { mode: "param", raw: n, key: keyTokens.join("."), args };
+        }
+
+        // Demo registry for resolved output
+        const demoRegistry = {
+          pages: {
+            settings: {
+              security: {
+                name: "settings",
+                query: { tab: "security" },
+                title: "Security Settings",
+              },
+              notifications: {
+                name: "settings",
+                query: { tab: "notifications" },
+                title: "Notification Settings",
+              },
+            },
+            about: {
+              team: { name: "about", query: { tab: "team" }, title: "Team" },
+            },
+            dashboard: {
+              analytics: {
+                name: "dashboard",
+                query: { tab: "analytics" },
+                title: "Analytics",
+              },
+            },
+          },
+          global: {
+            profile: {
+              name: "profile",
+              positionalBind: { userId: 0 },
+              title: "Profile",
+            },
+            search: {
+              name: "search",
+              namedBind: { userId: "id", text: "t" },
+              title: "Search",
+            },
+            searchpage: {
+              name: "search",
+              positionalBind: { userId: 0, text: 1 },
+              title: "Search",
+            },
+            invoice: {
+              name: "invoice",
+              positionalBind: { invoiceId: 0 },
+              title: "Invoice",
+            },
+            "billing.invoice.list": {
+              name: "billing-invoice-list",
+              title: "Invoices",
+            },
+            "workspace.members.invite": {
+              name: "workspace-members-invite",
+              title: "Invite Members",
+            },
+            "settings.security.open": {
+              name: "settings-security",
+              title: "Security Settings",
+            },
+          },
+        };
+
+        function resolve(parsed) {
+          if (!parsed || parsed.error) return null;
+          let def;
+
+          if (parsed.mode === "page") {
+            def = demoRegistry.pages[parsed.page]?.[parsed.section];
+            if (!def)
+              return {
+                note: "Not in demo registry",
+                page: parsed.page,
+                section: parsed.section,
+              };
+            return {
+              name: def.name,
+              query: { ...def.query },
+              title: def.title,
+            };
+          }
+
+          def = demoRegistry.global[parsed.key];
+          if (!def) return { note: "Not in demo registry", key: parsed.key };
+
+          const result = { name: def.name, title: def.title };
+
+          if (parsed.mode === "param" && def.positionalBind) {
+            const params = {};
+            for (const [field, idx] of Object.entries(def.positionalBind)) {
+              if (parsed.args[idx] != null) params[field] = parsed.args[idx];
+            }
+            if (Object.keys(params).length) result.params = params;
+          }
+
+          if (parsed.mode === "intent" && def.namedBind) {
+            const query = {};
+            for (const [field, src] of Object.entries(def.namedBind)) {
+              if (parsed.namedArgs[src] != null)
+                query[field] = parsed.namedArgs[src];
+            }
+            if (Object.keys(query).length) result.query = query;
+          }
+
+          return result;
+        }
+
+        return { parse, resolve };
+      })();
+
+      // ── Vue app ──
+      const app = Vue.createApp({
+        data() {
+          return {
+            mobileMenu: false,
+            heroTab: "page",
+            playgroundInput: "",
+            whyItems: [
+              "Symbolic route keys",
+              "Semantic navigation",
+              "Stable route identifiers",
+              "Page-local contextual routing",
+              "Framework-agnostic resolution",
+              "Centralized route meaning",
+              "App-controlled navigation grammar",
+            ],
+            traditionalGood: [
+              "Public pages",
+              "Standard CRUD apps",
+              "SEO-first websites",
+              "Direct path-to-component mapping",
+            ],
+            traditionalBad: [
+              "One page with many contextual views",
+              "Symbolic route identities",
+              "Namespaced route keys",
+              "Compact instruction-style navigation",
+              "Semantic bindings instead of query params",
+              "One routing idea across multiple frameworks",
+            ],
+            comparisons: [
+              {
+                traditional: "/search?userId=42&text=hello",
+                anchor: "/~search;id.42;t.hello",
+              },
+              {
+                traditional: "/settings?tab=security",
+                anchor: "/settings~security",
+              },
+              {
+                traditional: "/billing/invoices/list",
+                anchor: "/~billing.invoice.list",
+              },
+            ],
+            presets: [
+              { label: "Settings / Security", value: "/settings~security" },
+              { label: "Profile / User 42", value: "/~profile;42" },
+              {
+                label: "Billing / Invoice List",
+                value: "/~billing.invoice.list",
+              },
+              { label: "Search / Semantic", value: "/~search;id.42;t.hello" },
+              {
+                label: "Workspace / Invite",
+                value: "/~workspace.members.invite",
+              },
+            ],
+            steps: [
+              {
+                title: "Parse",
+                desc: "The SDK detects the anchor case and converts the raw URL into a normalized instruction object.",
+              },
+              {
+                title: "Validate",
+                desc: "The instruction is validated against grammar rules, supported cases, and registry constraints.",
+              },
+              {
+                title: "Resolve",
+                desc: "The instruction is resolved through a page registry or global route registry.",
+              },
+              {
+                title: "Translate",
+                desc: "The resolved result is converted into a native router destination.",
+              },
+              {
+                title: "Navigate",
+                desc: "Your framework router handles the final navigation normally.",
+              },
+            ],
+            registryFeatures: [
+              "Stable route keys",
+              "Permission-aware navigation",
+              "Titles & breadcrumbs",
+              "Menu generation",
+              "Route validation",
+              "Shared semantics across frameworks",
+            ],
+            frameworks: [
+              {
+                name: "Vue",
+                icon: "💚",
+                desc: "Vue Router and Quasar integration with composables and guards.",
+                pkg: "@nextera.one/anchor-routing/vue",
+              },
+              {
+                name: "React",
+                icon: "⚛️",
+                desc: "React Router integration with hooks and navigate helpers.",
+                pkg: "@nextera.one/anchor-routing/react",
+              },
+              {
+                name: "Framework7",
+                icon: "📱",
+                desc: "Framework7 route translation and navigation.",
+                pkg: "@nextera.one/anchor-routing/framework7",
+              },
+              {
+                name: "Core",
+                icon: "⚙️",
+                desc: "Parser, registry, resolver, and serializer with zero dependencies.",
+                pkg: "@nextera.one/anchor-routing/core",
+              },
+            ],
+            useCasesGood: [
+              "Internal systems",
+              "Dashboards",
+              "Admin panels",
+              "Modular applications",
+              "Design systems",
+              "Cross-framework products",
+              "Symbolic or intent-driven platforms",
+            ],
+            useCasesBad: [
+              "Simple marketing websites",
+              "SEO-only public sites",
+              "Teams that want only conventional path routing",
+            ],
+            faqs: [
+              {
+                q: "Does Anchor Routing replace Vue Router or React Router?",
+                a: "No. Anchor Routing resolves into native router destinations. Your normal router still performs the final navigation.",
+              },
+              {
+                q: "Is this a URL standard?",
+                a: "No. It is an SDK-defined routing language built on valid URL characters and patterns.",
+              },
+              {
+                q: "Can I use only one case?",
+                a: "Yes. You can start with Page Case only, or use Intent Case as your main form.",
+              },
+              {
+                q: "Which case is best long-term?",
+                a: "Intent Case is the most semantic and extensible. Page Case is the simplest entry point.",
+              },
+              {
+                q: "Is Dot Case only for large apps?",
+                a: "No, but it becomes especially useful as systems grow and need namespaced keys.",
+              },
+              {
+                q: "Can I mix standard routes and Anchor routes?",
+                a: "Yes. That is the intended architecture.",
+              },
+              {
+                q: "Does Anchor Routing improve security?",
+                a: "Not as a security boundary. It can reduce casual readability, but real security must come from auth and backend enforcement.",
+              },
+            ],
+          };
+        },
+        computed: {
+          parsedResult() {
+            const v = this.playgroundInput.trim();
+            if (!v) return null;
+            const r = AnchorParser.parse(v);
+            return r.error ? null : r;
+          },
+          parseError() {
+            const v = this.playgroundInput.trim();
+            if (!v) return null;
+            const r = AnchorParser.parse(v);
+            return r.error || null;
+          },
+          formattedParsed() {
+            if (!this.parsedResult) return "";
+            return JSON.stringify(this.parsedResult, null, 2);
+          },
+          formattedResolved() {
+            if (!this.parsedResult) return "";
+            const r = AnchorParser.resolve(this.parsedResult);
+            return r
+              ? JSON.stringify(r, null, 2)
+              : "// No matching entry in demo registry";
+          },
+          caseColor() {
+            if (!this.parsedResult) return "grey";
+            const m = {
+              page: "pink-5",
+              param: "orange-5",
+              dot: "purple-5",
+              intent: "cyan-5",
+            };
+            return m[this.parsedResult.mode] || "grey";
+          },
+        },
+        methods: {
+          scrollTo(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: "smooth" });
+          },
+        },
+      });
+
+      app.use(Quasar, { config: { dark: true } });
+      app.mount("#app");
+    </script>
+  </body>
+</html>
