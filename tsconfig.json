@@ -7,9 +7,15 @@
     "declaration": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "outDir": "./dist",
-    "rootDir": "./src"
+    "baseUrl": ".",
+    "paths": {
+      "@nextera.one/anchor-routing-core": ["./core/src/index.ts"],
+      "@nextera.one/anchor-routing-vue": ["./vue/src/index.ts"],
+      "@nextera.one/anchor-routing-react": ["./react/src/index.ts"],
+      "@nextera.one/anchor-routing-framework7": ["./framework7/src/index.ts"],
+      "@nextera.one/anchor-routing-svelte": ["./svelte/src/index.ts"]
+    }
   },
-  "include": ["src/**/*"],
+  "include": ["core/**/*", "vue/**/*", "react/**/*", "framework7/**/*", "svelte/**/*", "test/**/*"],
   "exclude": ["dist", "node_modules"]
 }
