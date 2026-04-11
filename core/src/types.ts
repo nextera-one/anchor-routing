@@ -72,3 +72,35 @@ export interface DecodedAnchorKey {
   key: string;
   pathTokens: string[];
 }
+
+// ── ar.txt / anchor-routing.json declaration types ──
+
+export type AnchorRoutingCase = 'page' | 'param' | 'dot' | 'intent';
+export type AnchorRoutingMode = 'registry' | 'direct';
+export type AnchorEscapeMode = 'percent';
+export type AnchorRegistryVisibility = 'public' | 'private';
+
+export interface AnchorRoutingSyntax {
+  anchorPrefix?: string;
+  pageCaseSeparator?: string;
+  paramCaseSeparator?: string;
+  dotCaseSeparator?: string;
+  intentCaseBinding?: string;
+}
+
+export interface AnchorRoutingDeclaration {
+  anchorRouting: number;
+  name?: string;
+  sdk?: string;
+  cases: AnchorRoutingCase[];
+  primaryCase?: AnchorRoutingCase;
+  routingMode?: AnchorRoutingMode;
+  internalAnchorRouting?: boolean;
+  publicSeoUrls?: boolean;
+  syntax?: AnchorRoutingSyntax;
+  escapeMode?: AnchorEscapeMode;
+  registryVisibility?: AnchorRegistryVisibility;
+  resolverEndpoint?: string;
+  docs?: string;
+  playground?: string;
+}

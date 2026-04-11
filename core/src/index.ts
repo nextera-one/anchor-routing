@@ -1,5 +1,6 @@
 export * from './builders';
 export * from './constants';
+export * from './declaration';
 export * from './errors';
 export * from './escape';
 export * from './normalize';

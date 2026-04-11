@@ -4,3 +4,5 @@ node_modules/.vite
 dist/parser-*.d.ts
 dist/parser-*.d.mts
 *.log
+/node_modules
+/dist

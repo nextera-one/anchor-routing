@@ -1,6 +1,6 @@
 {
   "name": "@nextera.one/anchor-routing-core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Anchor Routing core parser, registry, resolver, and serializer",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -32,5 +32,9 @@
   "type": "commonjs",
   "publishConfig": {
     "access": "public"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.2"
   }
 }
