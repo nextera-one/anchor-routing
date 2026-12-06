@@ -2,12 +2,41 @@
   "name": "@nextera.one/anchor-routing",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  },
+  "workspaces": ["core", "vue", "react", "framework7", "svelte"],
   "scripts": {
+    "build": "npm run build --workspaces",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:compat": "vitest run --config vitest.compat.config.ts",
+    "typecheck": "tsc --noEmit",
+    "pack:source": "node scripts/pack-source.mjs",
+    "build:website": "node website/build.mjs",
+    "test:website": "node --test website/*.test.mjs"
   },
   "devDependencies": {
-    "vitest": "^2.1.0",
-    "typescript": "^5.6.0"
+    "@nextera.one/anchor-routing-core-compat": "npm:@nextera.one/anchor-routing-core@0.1.0",
+    "@types/node": "22.20.7",
+    "@types/react": "18.3.32",
+    "@types/react-dom": "18.3.7",
+    "esbuild": "0.28.2",
+    "framework7": "9.4.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "7.18.7",
+    "tsup": "8.5.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.1",
+    "vitest": "5.1.2",
+    "vue": "3.5.47",
+    "vue-router": "4.6.5"
+  },
+  "overrides": {
+    "tsup": {
+      "esbuild": "0.28.2"
+    }
   }
 }

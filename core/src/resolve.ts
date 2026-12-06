@@ -1,6 +1,7 @@
 import { createDiagnostic, isAnchorRouteError } from './errors';
 import { parseAnchor } from './parser';
 import { validateAnchor } from './validate';
+import { ownValue, setOwnValue } from './dictionary';
 import type {
   AnchorBindingTarget,
   AnchorResolveOptions,
@@ -11,7 +12,7 @@ import type {
 } from './types';
 
 function pickBindingTarget(definition: AnchorTargetDefinition, field: string): AnchorBindingTarget {
-  return definition.bindingTargets?.[field] ?? 'params';
+  return ownValue(definition.bindingTargets, field) ?? 'params';
 }
 
 function assignBoundValue(
@@ -22,11 +23,11 @@ function assignBoundValue(
   query: Record<string, string>,
 ): void {
   if (pickBindingTarget(definition, field) === 'query') {
-    query[field] = value;
+    setOwnValue(query, field, value);
     return;
   }
 
-  params[field] = value;
+  setOwnValue(params, field, value);
 }
 
 function buildResolvedRoute(
@@ -48,7 +49,7 @@ function buildResolvedRoute(
 
   if (instruction.mode === 'intent' && definition.namedBind) {
     for (const [field, sourceName] of Object.entries(definition.namedBind)) {
-      const value = instruction.namedArgs?.[sourceName];
+      const value = ownValue(instruction.namedArgs, sourceName);
       if (value != null) {
         assignBoundValue(field, value, definition, params, query);
       }
@@ -130,7 +131,7 @@ export function resolveAnchor(
 
   switch (instruction.mode) {
     case 'page': {
-      const definition = registry.pages?.[instruction.page ?? '']?.[instruction.section ?? ''];
+      const definition = ownValue(ownValue(registry.pages, instruction.page ?? ''), instruction.section ?? '');
       if (!definition) {
         return errorResult(
           instruction.raw,
@@ -147,7 +148,7 @@ export function resolveAnchor(
       });
     }
     case 'param': {
-      const definition = registry.global?.[instruction.key ?? ''];
+      const definition = ownValue(registry.global, instruction.key ?? '');
       if (!definition) {
         return errorResult(instruction.raw, 'param', validation.errors[0]?.code, validation.errors[0]?.message ?? 'Param Case could not be resolved.', validation.errors);
       }
@@ -158,7 +159,7 @@ export function resolveAnchor(
       });
     }
     case 'dot': {
-      const definition = registry.global?.[instruction.key ?? ''];
+      const definition = ownValue(registry.global, instruction.key ?? '');
       if (!definition) {
         return errorResult(instruction.raw, 'dot', validation.errors[0]?.code, validation.errors[0]?.message ?? 'Dot Case could not be resolved.', validation.errors);
       }
@@ -169,7 +170,7 @@ export function resolveAnchor(
       });
     }
     case 'intent': {
-      const definition = registry.global?.[instruction.key ?? ''];
+      const definition = ownValue(registry.global, instruction.key ?? '');
       if (!definition) {
         return errorResult(instruction.raw, 'intent', validation.errors[0]?.code, validation.errors[0]?.message ?? 'Intent Case could not be resolved.', validation.errors);
       }

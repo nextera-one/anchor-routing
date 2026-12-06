@@ -1,5 +1,6 @@
 import { ANCHOR_ERROR_CODES, AnchorRouteError, createDiagnostic, isAnchorRouteError } from './errors';
 import { parseAnchor } from './parser';
+import { ownValue } from './dictionary';
 import type { AnchorResolveOptions, AnchorRegistry, AnchorRouteInstruction, AnchorValidationResult } from './types';
 
 function highestPositionalIndex(instruction: AnchorRouteInstruction, registry?: AnchorRegistry): number {
@@ -7,7 +8,7 @@ function highestPositionalIndex(instruction: AnchorRouteInstruction, registry?: 
     return -1;
   }
 
-  const definition = registry?.global?.[instruction.key];
+  const definition = ownValue(registry?.global, instruction.key);
   if (!definition?.positionalBind) {
     return -1;
   }
@@ -36,6 +37,7 @@ export function validateAnchor(
 
   switch (instruction.mode) {
     case 'page': {
+      const page = ownValue(registry?.pages, instruction.page ?? '');
       if (!instruction.page) {
         errors.push(createDiagnostic(ANCHOR_ERROR_CODES.ANCHOR_PARSE_EMPTY_PAGE, 'Page Case requires a page value.', instruction.raw, 'page'));
       }
@@ -44,7 +46,7 @@ export function validateAnchor(
         errors.push(createDiagnostic(ANCHOR_ERROR_CODES.ANCHOR_PARSE_EMPTY_SECTION, 'Page Case requires a section value.', instruction.raw, 'page'));
       }
 
-      if (instruction.page && registry?.pages && !registry.pages[instruction.page]) {
+      if (instruction.page && registry?.pages && !page) {
         errors.push(
           createDiagnostic(
             ANCHOR_ERROR_CODES.ANCHOR_RESOLVE_PAGE_NOT_FOUND,
@@ -55,7 +57,7 @@ export function validateAnchor(
         );
       }
 
-      if (instruction.page && instruction.section && registry?.pages?.[instruction.page] && !registry.pages[instruction.page][instruction.section]) {
+      if (instruction.page && instruction.section && page && !ownValue(page, instruction.section)) {
         errors.push(
           createDiagnostic(
             ANCHOR_ERROR_CODES.ANCHOR_RESOLVE_SECTION_NOT_FOUND,
@@ -69,7 +71,7 @@ export function validateAnchor(
       break;
     }
     case 'param': {
-      const definition = instruction.key ? registry?.global?.[instruction.key] : undefined;
+      const definition = instruction.key ? ownValue(registry?.global, instruction.key) : undefined;
 
       if (instruction.key && registry?.global && !definition) {
         errors.push(
@@ -109,7 +111,7 @@ export function validateAnchor(
       break;
     }
     case 'dot': {
-      if (instruction.key && registry?.global && !registry.global[instruction.key]) {
+      if (instruction.key && registry?.global && !ownValue(registry.global, instruction.key)) {
         errors.push(
           createDiagnostic(
             ANCHOR_ERROR_CODES.ANCHOR_RESOLVE_KEY_NOT_FOUND,
@@ -123,7 +125,7 @@ export function validateAnchor(
       break;
     }
     case 'intent': {
-      const definition = instruction.key ? registry?.global?.[instruction.key] : undefined;
+      const definition = instruction.key ? ownValue(registry?.global, instruction.key) : undefined;
 
       if (instruction.key && registry?.global && !definition) {
         errors.push(

@@ -1,6 +1,6 @@
 {
   "name": "@nextera.one/anchor-routing-core",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Anchor Routing core parser, registry, resolver, and serializer",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -14,7 +14,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsup"
@@ -26,7 +27,7 @@
     "sdk",
     "typescript"
   ],
-  "homepage": "https://nextera.one",
+  "homepage": "https://anchor-routing.openat.nextera.one",
   "author": "NextEra.One",
   "license": "Apache-2.0",
   "type": "commonjs",
@@ -35,6 +36,6 @@
   },
   "devDependencies": {
     "tsup": "^8.5.1",
-    "typescript": "^6.0.2"
+    "typescript": "5.9.3"
   }
 }

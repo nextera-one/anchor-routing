@@ -6,3 +6,4 @@ dist/parser-*.d.mts
 *.log
 /node_modules
 /dist
+/.packages/

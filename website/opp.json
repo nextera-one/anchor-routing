@@ -1,0 +1,23 @@
+{
+  "opp_version": "0.3",
+  "type": "opp/project",
+  "id": "urn:opp:project:nextera-one:anchor-routing",
+  "owner": "https://github.com/nextera-one",
+  "state": "active",
+  "updated_at": "2026-12-06T05:50:29Z",
+  "payload": {
+    "title": "Anchor Routing",
+    "summary": "A TypeScript library for parsing, validating, and resolving symbolic navigation routes through application-owned registries.",
+    "links": {
+      "home": "https://anchor-routing.openat.nextera.one/",
+      "spec": "https://anchor-routing.openat.nextera.one/spec/",
+      "history": "https://anchor-routing.openat.nextera.one/history/",
+      "license": "https://anchor-routing.openat.nextera.one/license/",
+      "source": "https://github.com/nextera-one/anchor-routing"
+    },
+    "license": "Apache-2.0",
+    "license_scope": "software",
+    "release_status": "experimental",
+    "deployment_status": "planned"
+  }
+}

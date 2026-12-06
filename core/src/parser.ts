@@ -2,6 +2,7 @@ import { ANCHOR_PATH_PREFIX, ANCHOR_SEPARATOR, ARG_SEPARATOR, DOT_SEPARATOR } fr
 import { ANCHOR_ERROR_CODES, AnchorRouteError } from './errors';
 import { decodeAnchorKey, decodeAnchorToken } from './escape';
 import { normalizeAnchor } from './normalize';
+import { setOwnValue } from './dictionary';
 import type { AnchorRouteInstruction } from './types';
 
 function parsePageRoute(normalized: string): AnchorRouteInstruction {
@@ -120,7 +121,7 @@ function parseIntentRoute(normalized: string, rawKey: string, payload: string[])
       );
     }
 
-    namedArgs[name] = value;
+    setOwnValue(namedArgs, name, value);
   }
 
   return {

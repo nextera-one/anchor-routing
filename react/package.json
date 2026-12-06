@@ -1,6 +1,6 @@
 {
   "name": "@nextera.one/anchor-routing-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Anchor Routing adapter for React Router",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -14,7 +14,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsup"
@@ -24,12 +25,12 @@
     "react",
     "react-router"
   ],
-  "homepage": "https://nextera.one",
+  "homepage": "https://anchor-routing.openat.nextera.one",
   "author": "NextEra.One",
   "license": "Apache-2.0",
   "type": "commonjs",
   "dependencies": {
-    "@nextera.one/anchor-routing-core": "0.1.0"
+    "@nextera.one/anchor-routing-core": "^0.2.1"
   },
   "peerDependencies": {
     "react": ">=18.0.0",
