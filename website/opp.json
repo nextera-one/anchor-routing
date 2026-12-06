@@ -4,7 +4,7 @@
   "id": "urn:opp:project:nextera-one:anchor-routing",
   "owner": "https://github.com/nextera-one",
   "state": "active",
-  "updated_at": "2026-12-06T05:50:29Z",
+  "updated_at": "2026-12-06T07:31:34Z",
   "payload": {
     "title": "Anchor Routing",
     "summary": "A TypeScript library for parsing, validating, and resolving symbolic navigation routes through application-owned registries.",
@@ -18,6 +18,6 @@
     "license": "Apache-2.0",
     "license_scope": "software",
     "release_status": "experimental",
-    "deployment_status": "planned"
+    "deployment_status": "published"
   }
 }
