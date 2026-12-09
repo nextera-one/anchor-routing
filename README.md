@@ -1,5 +1,11 @@
 # Anchor Routing
 
+## Current maintenance scope
+
+Keep the optional symbolic-link helper: parse, validate and resolve a stored or shared destination through an application-owned registry. The application router owns navigation and access checks.
+
+New syntax, discovery services and platform expansion are paused. Existing grammar, adapters and package compatibility remain available; applications do not need this extra layer for ordinary navigation.
+
 Anchor Routing is a TypeScript navigation layer for application-owned symbolic route keys. It parses an anchor, validates its arguments against a registry, and resolves a normal target for your existing router. It is an SDK-defined language; authentication and authorization remain your application's responsibility.
 
 | Case | Example | Meaning |
