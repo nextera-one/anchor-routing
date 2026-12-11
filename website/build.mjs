@@ -1,3 +1,4 @@
+const siteStyleHash=createHash('sha256').update(await readFile(new URL('./styles.css',import.meta.url))).digest('hex').slice(0,16);
 import {seoHead} from './seo.mjs';
 import { readFile, writeFile, mkdir, copyFile, rm } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
@@ -35,16 +36,17 @@ const jsonBlock = value => `<pre><code>${escape(JSON.stringify(value,null,2))}</
 const link = (href,label) => `<a href="${escape(href)}">${escape(label)}</a>`;
 
 function documentPage(title, description, body, record, path='/', scripts=false) {
-  return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  return `<!doctype html>\n<html lang="en" data-theme="light" data-reading="false"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(title)} · Anchor Routing</title><meta name="description" content="${escape(description)}">
 <meta http-equiv="Content-Security-Policy" content="${escape(csp)}"><meta name="referrer" content="no-referrer">
 ${path==='/404.html'?'':`<link rel="canonical" href="${origin}${escape(path)}">`}<link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
-<link rel="stylesheet" href="/assets/styles.css"><link rel="https://opp.openat.nextera.one/relations/project/" type="application/json" href="/opp.json">
+<script src="/assets/openat-reading.js?v=70cebd6e73d37d25"></script><link rel="stylesheet" href="/assets/styles.css?v=${siteStyleHash}"><link rel="stylesheet" href="/assets/openat-reading.css?v=2cb81364b3e8243e"><link rel="https://opp.openat.nextera.one/relations/project/" type="application/json" href="/opp.json">
 ${scripts?'<script type="module" src="/assets/playground.js"></script>':''}${seoHead({siteName:'Anchor Routing',title:title+' · Anchor Routing',description,url:origin+path})}</head><body>
 <a class="skip" href="#main">Skip to content</a><header class="site-header"><nav class="nav" aria-label="Main navigation">
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">/~</span>Anchor Routing</a><div class="nav-links">
 ${[['/spec/','Specification'],['/playground/','Playground'],['/packages/','Packages'],['/history/','History']].map(([url,text])=>`<a href="${url}"${path===url?' aria-current="page"':''}>${text}</a>`).join('')}
 <a href="https://github.com/nextera-one/anchor-routing">Source ↗</a></div></nav></header>
+<div class="wrap openat-appearance"><div class="openat-reading-tools" role="group" aria-label="Page appearance"><button type="button" data-openat-theme aria-pressed="false" disabled>Dark mode</button><button type="button" data-openat-reading aria-pressed="false" disabled>Reading mode</button></div>${path==='/playground/'?'':'<p class="openat-js-note" data-openat-js-notice>This page contains JavaScript.</p>'}</div>
 <main id="main" class="wrap">${body}</main><footer><div class="footer-links"><a href="https://openat.nextera.one/">Open@Nextera index</a><a href="/opp.json">Project record (JSON)</a><a href="/license/">License</a><a href="/spec/declaration/">Discovery declaration</a></div>
 <p>Maintained by <a href="${escape(record.owner)}">Nextera</a> · Project ${escape(record.state)} · Release maturity ${escape(record.payload.release_status)} · Deployment ${escape(record.payload.deployment_status)}<br>Record updated ${escape(record.updated_at)}. The workspace has independently versioned packages.</p></footer></body></html>\n`;
 }
@@ -111,7 +113,7 @@ const result = resolveAnchor(instruction, registry);
     ['Can a symbolic route identify a user or authorize an action?', 'A registry can bind values to a destination, but the result is navigation metadata. Keep authorization and ordinary resource identifiers in the application and its API contracts.'],
     ['Is the discovery declaration a route registry?', 'No. The draft declaration describes supported grammar and discovery locations. It should not disclose private route mappings, permission rules, or hidden modules.'],
     ['Which version does this site describe?', 'It describes the current repository and its unpublished patch sources, while listing published package versions separately. Core and adapters have their own versions. There is no new umbrella release or release date.'],
-    ['Does the playground send my input anywhere?', 'No. Parsing, declaration handling and route resolution use a locally bundled SDK with a fixed fictitious registry. No resolver server, analytics, CDN dependency, account or storage is used by the playground.'],
+    ['Does the playground send my input anywhere?', 'No. Parsing, declaration handling and route resolution use a locally bundled SDK with a fixed fictitious registry. No resolver server, analytics, CDN dependency, account or input storage is used by the playground. Page appearance preferences can be saved locally.'],
   ].map(([q,a])=>`<details class="faq-item"><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
   const pages=new Map();
   pages.set('/',documentPage('Symbolic navigation through explicit registries',record.payload.summary,intro
@@ -142,6 +144,7 @@ const result = resolveAnchor(instruction, registry);
   for (const pkg of packageManifest.packages) await copyFile(join(sourcePackages,pkg.filename),join(downloads,pkg.filename));
   await writeFile(join(downloads,'manifest.json'),JSON.stringify(packageManifest,null,2)+'\n');
   await writeFile(join(downloads,'SHA256SUMS'),packageManifest.packages.map(pkg=>pkg.sha256+'  '+pkg.filename+'\n').join(''));
+  for(const name of ['openat-reading.css','openat-reading.js'])await copyFile(join(here,name),join(out,'assets',name));
   await copyFile(join(here,'styles.css'),join(out,'assets/styles.css'));
   await writeFile(join(out,'assets/mark.svg'),'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#151e32"/><path d="M17 47 28 17M32 30c4-8 8 8 15 0" fill="none" stroke="#c4c7ff" stroke-width="5" stroke-linecap="round"/></svg>');
   await build({entryPoints:[join(here,'playground.mjs')],outfile:join(out,'assets/playground.js'),bundle:true,format:'esm',platform:'browser',target:'es2022',minify:true,legalComments:'eof',logLevel:'silent'});
