@@ -1,3 +1,4 @@
+import {seoHead} from './seo.mjs';
 import { readFile, writeFile, mkdir, copyFile, rm } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -37,9 +38,9 @@ function documentPage(title, description, body, record, path='/', scripts=false)
   return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(title)} · Anchor Routing</title><meta name="description" content="${escape(description)}">
 <meta http-equiv="Content-Security-Policy" content="${escape(csp)}"><meta name="referrer" content="no-referrer">
-<link rel="canonical" href="${origin}${escape(path)}"><link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+${path==='/404.html'?'':`<link rel="canonical" href="${origin}${escape(path)}">`}<link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
 <link rel="stylesheet" href="/assets/styles.css"><link rel="https://opp.openat.nextera.one/relations/project/" type="application/json" href="/opp.json">
-${scripts?'<script type="module" src="/assets/playground.js"></script>':''}</head><body>
+${scripts?'<script type="module" src="/assets/playground.js"></script>':''}${seoHead({siteName:'Anchor Routing',title:title+' · Anchor Routing',description,url:origin+path})}</head><body>
 <a class="skip" href="#main">Skip to content</a><header class="site-header"><nav class="nav" aria-label="Main navigation">
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">/~</span>Anchor Routing</a><div class="nav-links">
 ${[['/spec/','Specification'],['/playground/','Playground'],['/packages/','Packages'],['/history/','History']].map(([url,text])=>`<a href="${url}"${path===url?' aria-current="page"':''}>${text}</a>`).join('')}
