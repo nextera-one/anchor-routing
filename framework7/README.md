@@ -2,7 +2,7 @@
 
 Framework7 router-like navigation adapter.
 
-Source **0.1.1 is unreleased**. The existing npm release is 0.1.0; no package publication is implied by this working tree.
+Published versions are listed on [npm](https://www.npmjs.com/package/@nextera.one/anchor-routing-framework7).
 
 See the [workspace guide](https://github.com/nextera-one/anchor-routing#readme) and https://anchor-routing.openat.nextera.one for grammar, examples and verification. Develop with the root lockfile (`npm ci --ignore-scripts`), then `npm run build --workspace framework7`.
 
