@@ -70,9 +70,9 @@ try {
   }
   if(!packagesOnly){
   await call('Emulation.setDeviceMetricsOverride',{width:1440,height:1050,deviceScaleFactor:1,mobile:false});
-  await navigate('/',true);await screenshot('site-desktop.png');
-  assert.equal(await evaluate('JSON.parse(document.getElementById("resolved-output").textContent).success'),true);
-  summary.checks.push('Real bundled SDK initializes with resolved static example');
+  await navigate('/');await screenshot('site-desktop.png');
+  assert.equal(await evaluate(`document.getElementById("route-form")===null && document.querySelector("#playground a").getAttribute("href")==="/playground/"`),true);
+  summary.checks.push('Homepage is static and links to the dedicated SDK playground');
   await navigate('/playground/',true);
   for(const [input,mode] of [['/settings~security','page'],['/~profile;42','param'],['/~billing.invoice.list','dot'],['/~search;q.routing;page.2','intent']]){
     const output=await evaluate(`(()=>{document.getElementById('anchor-input').value=${JSON.stringify(input)};document.getElementById('route-form').requestSubmit();return JSON.parse(document.getElementById('resolved-output').textContent)})()`);
@@ -91,16 +91,16 @@ try {
   summary.checks.push('Route/declaration markup input remains text; absolute input URL is not fetched; missing arguments produce errors');
   await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
   for(const path of ['/','/spec/','/playground/','/spec/declaration/','/packages/','/history/','/license/']){
-    await navigate(path,path==='/'||path==='/playground/');
+    await navigate(path,path==='/playground/');
     const layout=await evaluate('({viewport:innerWidth,width:document.documentElement.scrollWidth,h1:document.querySelectorAll("h1").length,main:!!document.querySelector("main")})');
     assert.ok(layout.width<=layout.viewport,`${path} overflows: ${JSON.stringify(layout)}`);assert.equal(layout.h1,1);assert.equal(layout.main,true);
     summary.routes.push(path);
   }
-  await navigate('/',true);await screenshot('site-mobile-390.png');
+  await navigate('/');await screenshot('site-mobile-390.png');
   await call('Emulation.setScriptExecutionDisabled',{value:true});
   await navigate('/');
-  const noJS=await evaluate(`({facts:document.querySelector('h1').textContent,fragments:['cases','playground','how','api','faq'].every(id=>!!document.getElementById(id)),output:document.getElementById('resolved-output').textContent.includes('"success": true'),disabled:document.querySelector('#route-form button').disabled})`);
-  assert.equal(noJS.facts,'Anchor Routing');assert.equal(noJS.fragments,true);assert.equal(noJS.output,true);assert.equal(noJS.disabled,true);
+  const noJS=await evaluate(`({facts:document.querySelector('h1').textContent,fragments:['cases','playground','how','api','faq'].every(id=>!!document.getElementById(id)),formAbsent:!document.getElementById('route-form'),link:!!document.querySelector('#playground a[href="/playground/"]')})`);
+  assert.equal(noJS.facts,'Anchor Routing');assert.equal(noJS.fragments,true);assert.equal(noJS.formAbsent,true);assert.equal(noJS.link,true);
   await navigate('/spec/declaration/');assert.ok((await evaluate('document.querySelector("main").textContent')).includes('Registry-Visibility'));
   summary.checks.push('All seven routes fit390px; home examples and declaration draft remain readable without JavaScript');
   }

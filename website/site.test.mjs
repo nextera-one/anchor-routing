@@ -69,13 +69,13 @@ test('built presence has durable fragments, same project metadata, real static d
   for (const id of ['cases','playground','how','api','faq']) assert.ok(home.includes(`id="${id}"`));
   assert.match(home,/type="application\/json" href="\/opp.json"/);
   assert.match(home,/The playground uses the unreleased core patch/);
-  assert.match(home,/id="resolved-output">[\s\S]*?&quot;success&quot;: true/);
+  assert.ok(home.includes('href="/playground/"'));assert.doesNotMatch(home,/<form\b|id="resolved-output"|src="\/assets\/playground.js"/);
   assert.doesNotMatch(home,/<script[^>]+src="https?:|<link[^>]+(?:fonts.googleapis|cdn.jsdelivr)/);
   for (const path of result.pages) {
     const text=await readFile(join(out,path==='/'?'index.html':path.slice(1)+'index.html'),'utf8');
-    assert.ok(text.includes('<div class="openat-js-note" data-openat-js-notice role="note"><span aria-hidden="true">⚠️</span><span>This page contains JavaScript.</span></div>'));
+    assert.equal(text.includes('<div class="openat-js-note" data-openat-js-notice role="note"><span aria-hidden="true">⚠️</span><span>This page contains JavaScript.</span></div>'),path==='/playground/');
     assert.ok(/<body\b[^>]*>/.test(text));
-    assert.ok(text.slice(text.indexOf('>',text.indexOf('<body'))+1).startsWith('<div class="openat-js-note" data-openat-js-notice role="note"><span aria-hidden="true">⚠️</span><span>This page contains JavaScript.</span></div>'));
+    if(path==='/playground/')assert.ok(text.slice(text.indexOf('>',text.indexOf('<body'))+1).startsWith('<div class="openat-js-note" data-openat-js-notice role="note"><span aria-hidden="true">⚠️</span><span>This page contains JavaScript.</span></div>'));
     assert.equal((text.match(/<h1(?:\s|>)/g)||[]).length,1,path);
     assert.match(text,/Skip to content/);assert.match(text,/\/assets\/styles.css/);
     for (const match of text.matchAll(/(?:href|src)="(\/[^"#]*)"/g)) {

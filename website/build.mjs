@@ -36,17 +36,22 @@ const jsonBlock = value => `<pre><code>${escape(JSON.stringify(value,null,2))}</
 const link = (href,label) => `<a href="${escape(href)}">${escape(label)}</a>`;
 
 function documentPage(title, description, body, record, path='/', scripts=false) {
-  return `<!doctype html>\n<html lang="en" data-theme="light" data-reading="false"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(title)} · Anchor Routing</title><meta name="description" content="${escape(description)}">
 <meta http-equiv="Content-Security-Policy" content="${escape(csp)}"><meta name="referrer" content="no-referrer">
 ${path==='/404.html'?'':`<link rel="canonical" href="${origin}${escape(path)}">`}<link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
-<script src="/assets/openat-reading.js?v=70cebd6e73d37d25"></script><link rel="stylesheet" href="/assets/styles.css?v=${siteStyleHash}"><link rel="stylesheet" href="/assets/openat-reading.css?v=0d3e2388c05e72d3"><link rel="https://opp.openat.nextera.one/relations/project/" type="application/json" href="/opp.json">
-${scripts?'<script type="module" src="/assets/playground.js"></script>':''}${seoHead({siteName:'Anchor Routing',title:title+' · Anchor Routing',description,url:origin+path})}</head><body><div class="openat-js-note" data-openat-js-notice role="note"><span aria-hidden="true">⚠️</span><span>This page contains JavaScript.</span></div>
+<link rel="stylesheet" href="/assets/styles.css?v=${siteStyleHash}"><link data-openat-static-style rel="stylesheet" href="/assets/openat-static.css?v=00c5431f10f8"><link rel="https://opp.openat.nextera.one/relations/project/" type="application/json" href="/opp.json">
+${scripts?'<script type="module" src="/assets/playground.js"></script>':''}${seoHead({siteName:'Anchor Routing',title:title+' · Anchor Routing',description,url:origin+path})}</head><body>${scripts?'<div class="openat-js-note" data-openat-js-notice role="note"><span aria-hidden="true">⚠️</span><span>This page contains JavaScript.</span></div>':''}
 <a class="skip" href="#main">Skip to content</a><header class="site-header"><nav class="nav" aria-label="Main navigation">
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">/~</span>Anchor Routing</a><div class="nav-links">
 ${[['/spec/','Specification'],['/playground/','Playground'],['/packages/','Packages'],['/history/','History']].map(([url,text])=>`<a href="${url}"${path===url?' aria-current="page"':''}>${text}</a>`).join('')}
 <a href="https://github.com/nextera-one/anchor-routing">Source ↗</a></div></nav></header>
-<div class="wrap openat-appearance"><div class="openat-reading-tools" role="group" aria-label="Page appearance"><button type="button" data-openat-theme aria-pressed="false" disabled>Dark mode</button><button type="button" data-openat-reading aria-pressed="false" disabled>Reading mode</button></div></div>
+<div class="wrap openat-appearance"><!-- openat-reading:tools -->
+<div class="openat-reading-tools" role="group" aria-label="Page appearance">
+  <label><input type="checkbox" id="openat-dark" autocomplete="off"> Dark mode</label>
+  <label><input type="checkbox" id="openat-reading" autocomplete="off"> Reading mode</label>
+</div>
+<!-- /openat-reading:tools --></div>
 <main id="main" class="wrap">${body}</main><footer><div class="footer-links"><a href="https://openat.nextera.one/">Open@Nextera index</a><a href="/opp.json">Project record (JSON)</a><a href="/license/">License</a><a href="/spec/declaration/">Discovery declaration</a></div>
 <p>Maintained by <a href="${escape(record.owner)}">Nextera</a> · Project ${escape(record.state)} · Release maturity ${escape(record.payload.release_status)} · Deployment ${escape(record.payload.deployment_status)}<br>Record updated ${escape(record.updated_at)}. The workspace has independently versioned packages.</p></footer></body></html>\n`;
 }
@@ -113,17 +118,17 @@ const result = resolveAnchor(instruction, registry);
     ['Can a symbolic route identify a user or authorize an action?', 'A registry can bind values to a destination, but the result is navigation metadata. Keep authorization and ordinary resource identifiers in the application and its API contracts.'],
     ['Is the discovery declaration a route registry?', 'No. The draft declaration describes supported grammar and discovery locations. It should not disclose private route mappings, permission rules, or hidden modules.'],
     ['Which version does this site describe?', 'It describes the current repository and its unpublished patch sources, while listing published package versions separately. Core and adapters have their own versions. There is no new umbrella release or release date.'],
-    ['Does the playground send my input anywhere?', 'No. Parsing, declaration handling and route resolution use a locally bundled SDK with a fixed fictitious registry. No resolver server, analytics, CDN dependency, account or input storage is used by the playground. Page appearance preferences can be saved locally.'],
+    ['Does the playground send my input anywhere?', 'No. Parsing, declaration handling and route resolution use a locally bundled SDK with a fixed fictitious registry. No resolver server, analytics, CDN dependency, account or input storage is used by the playground. Appearance controls are local to the current page and use no JavaScript or storage.'],
   ].map(([q,a])=>`<details class="faq-item"><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
   const pages=new Map();
   pages.set('/',documentPage('Symbolic navigation through explicit registries',record.payload.summary,intro
     + `<section class="section" id="cases"><h2>Choose a route form.</h2><p>The parser supports page, positional, dot and named-argument anchors. <a href="/spec/">See all four forms and their bindings →</a></p></section>`
     + `<section class="section" id="how"><h2>Parse. Validate. Resolve.</h2><p>Check a supplied anchor against a known registry, then inspect the route record before handing it to a router. A route registry does not enforce authorization.</p></section>`
-    + `<section class="section" id="playground"><h2>Inspect one route.</h2><p>The example registry is fictitious. This local tool does not navigate or send your input anywhere.</p>${routePlayground(demo)}</section>`
+    + `<section class="section" id="playground"><h2>Inspect one route.</h2><p>The dedicated playground parses and resolves anchors against a fictitious registry without navigating or sending your input anywhere.</p><p><a href="/playground/">Open the route and declaration playground</a>.</p></section>`
     + `<section class="section" id="api"><h2>Use the same core functions.</h2><pre><code>const instruction = parseAnchor('/~search;q.routing;page.2');
 const result = resolveAnchor(instruction, registry);
 // Check result.success before using the route record.</code></pre><p>Supply your registry and use builders for escaped argument values. <a href="/spec/">API and grammar</a> · <a href="/playground/">Route and declaration playgrounds</a></p></section>`
-    + `<section class="section" id="faq"><h2>Keep it optional.</h2><p>Anchor Routing is a focused helper, not another application router or permission system. Existing adapters remain available; broader routing-platform expansion is paused.</p><a href="/packages/">Versions and adapters</a> · <a href="/spec/declaration/">Discovery draft</a></section>`,record,'/',true));
+    + `<section class="section" id="faq"><h2>Keep it optional.</h2><p>Anchor Routing is a focused helper, not another application router or permission system. Existing adapters remain available; broader routing-platform expansion is paused.</p><a href="/packages/">Versions and adapters</a> · <a href="/spec/declaration/">Discovery draft</a></section>`,record,'/'));
   const spec=`<section class="hero"><p class="eyebrow">Technical reference · current source</p><h1>Grammar and API notes</h1><p class="lead">Four route forms, explicit bindings, structured diagnostics.</p></section><div class="prose">${cases}${how}${api}<section class="section"><h2>Normalization and errors</h2><p>The core trims input, can extract the pathname from an absolute URL, removes query and fragment suffixes, and normalizes repeated or trailing slashes. It parses data; it does not fetch the URL.</p><p>Use the SDK’s own builders for literal values. Malformed percent escapes, duplicate named arguments, unknown registry entries and missing required arguments produce diagnostics. The current unpublished patch also rejects inherited object-property lookups; do not assume earlier npm artifacts contain that fix.</p><p>For targets with <code>namedBind</code>, unknown named arguments default to rejection. The <code>ignore</code> and <code>keep</code> policies change how extra names are treated; they do not grant access. The demo limits positional arguments to eight.</p></section><section class="section"><h2>Discovery is a separate draft</h2><p><a href="/spec/declaration/">Declaration draft version 1</a> defines <code>/.well-known/anchor-routing.json</code>, its text counterpart, and optional <code>/ar.txt</code>. Core 0.2 added helpers for these declarations.</p><p>The current SDK parser is tolerant. A parsed declaration does not establish conformance, endpoint availability or trust.</p></section></div>`;
   pages.set('/spec/',documentPage('Grammar and API notes','Route grammar, bindings and diagnostics from the current Anchor Routing SDK.',spec,record,'/spec/'));
   pages.set('/playground/',documentPage('SDK playground','Inspect symbolic route and discovery text with the actual bundled Anchor Routing core.',`<section class="hero"><p class="eyebrow">Non-normative local tool</p><h1>SDK playground</h1><p class="lead">Inspect parsing, serialization, validation and registry resolution.</p></section>${routePlayground(demo)}${declarationPlayground(demo)}`,record,'/playground/',true));
@@ -144,7 +149,7 @@ const result = resolveAnchor(instruction, registry);
   for (const pkg of packageManifest.packages) await copyFile(join(sourcePackages,pkg.filename),join(downloads,pkg.filename));
   await writeFile(join(downloads,'manifest.json'),JSON.stringify(packageManifest,null,2)+'\n');
   await writeFile(join(downloads,'SHA256SUMS'),packageManifest.packages.map(pkg=>pkg.sha256+'  '+pkg.filename+'\n').join(''));
-  for(const name of ['openat-reading.css','openat-reading.js'])await copyFile(join(here,name),join(out,'assets',name));
+  for(const name of ['openat-reading.css','openat-reading.js','openat-static.css'])await copyFile(join(here,name),join(out,'assets',name));
   await copyFile(join(here,'styles.css'),join(out,'assets/styles.css'));
   await writeFile(join(out,'assets/mark.svg'),'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#151e32"/><path d="M17 47 28 17M32 30c4-8 8 8 15 0" fill="none" stroke="#c4c7ff" stroke-width="5" stroke-linecap="round"/></svg>');
   await build({entryPoints:[join(here,'playground.mjs')],outfile:join(out,'assets/playground.js'),bundle:true,format:'esm',platform:'browser',target:'es2022',minify:true,legalComments:'eof',logLevel:'silent'});
