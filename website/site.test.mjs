@@ -73,6 +73,7 @@ test('built presence has durable fragments, same project metadata, real static d
   assert.doesNotMatch(home,/<script[^>]+src="https?:|<link[^>]+(?:fonts.googleapis|cdn.jsdelivr)/);
   for (const path of result.pages) {
     const text=await readFile(join(out,path==='/'?'index.html':path.slice(1)+'index.html'),'utf8');
+    assert.equal((text.match(/<p class="openat-js-note" data-openat-js-notice>This page contains JavaScript\.<\/p>/g)||[]).length,1,path);
     assert.equal((text.match(/<h1(?:\s|>)/g)||[]).length,1,path);
     assert.match(text,/Skip to content/);assert.match(text,/\/assets\/styles.css/);
     for (const match of text.matchAll(/(?:href|src)="(\/[^"#]*)"/g)) {
